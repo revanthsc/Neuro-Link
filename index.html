@@ -1,1328 +1,521 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NEUROLINK | Smart Glove & Bio-Telemetry for Rehabilitation</title>
-    <meta name="description" content="NEUROLINK bridges neurological recovery and digital interaction using a flexible smart glove equipped with flex, pressure, and IMU sensors combined with bio-telemetry.">
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <!-- Main Stylesheet -->
-    <link rel="stylesheet" href="styles.css">
-</head>
-<body class="landing-mode">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NEUROLINK — Smart Rehabilitation Glove</title>
+    <meta
+      name="description"
+      content="NEUROLINK connects wearable hand sensors with guided rehabilitation and movement tracking for stroke and neurological recovery."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <!-- BACKGROUND GRADIENTS & GLOWS -->
-    <div class="glow-bg">
-        <div class="glow-orb orb-1"></div>
-        <div class="glow-orb orb-2"></div>
-        <div class="glow-orb orb-3"></div>
-    </div>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a href="index.html" class="site-brand">
+          <span class="site-brand-mark" aria-hidden="true">
+            <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2" />
+              <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2" />
+              <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8" />
+              <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+            </svg>
+          </span>
+          <span>NEUROLINK</span>
+        </a>
 
-    <!-- ========================================== -->
-    <!--          SECTION 1: LANDING PAGE           -->
-    <!-- ========================================== -->
-    <header class="main-header" id="landing-header">
-        <div class="header-container">
-            <a href="#" class="logo">
-                <span class="logo-pulse"></span>
-                NEURO<span>LINK</span>
-            </a>
-            <nav class="nav-links">
-                <a href="#features">Technology</a>
-                <a href="#glove-specs">Sensors</a>
-                <a href="#usecases">Applications</a>
-            </nav>
-            <button class="btn btn-primary btn-portal" id="launch-portal-btn">
-                Launch Portal
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-            </button>
-        </div>
-    </header>
-
-    <main id="landing-content">
-        <!-- Hero Section -->
-        <section class="hero-section">
-            <div class="section-container hero-grid">
-                <div class="hero-text">
-                    <div class="tagline">
-                        <span class="pulse-dot"></span>
-                        Next-Gen Clinical Bio-Wearable
-                    </div>
-                    <h1>Bridging Mind, Motion &amp; Recovery</h1>
-                    <p>
-                        NEUROLINK integrates a state-of-the-art smart glove and wellness tracker to deliver real-time hand-function data, clinical bio-telemetry, and intuitive control mechanisms. Made for neurological rehabilitation, motor skill retraining, and seamless digital control.
-                    </p>
-                    <div class="hero-ctas">
-                        <button class="btn btn-primary btn-large" id="hero-launch-btn">Launch Simulator App</button>
-                        <button class="btn btn-secondary btn-large btn-glow" id="play-demo-video-btn">
-                            ▶ Watch 20s Demo
-                        </button>
-                    </div>
-                </div>
-
-                <div class="hero-visual">
-                    <div class="glove-model-container">
-                        <div class="tech-grid"></div>
-                        <svg class="hand-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
-                            <path class="neural-path" d="M 200,350 L 200,280 L 150,220 L 110,180" />
-                            <path class="neural-path" d="M 200,280 L 210,210 L 200,140" />
-                            <path class="neural-path" d="M 200,280 L 260,220 L 290,160" />
-                            
-                            <!-- Finger bones -->
-                            <path class="finger-bone" id="l-thumb" d="M 130,260 Q 90,240 70,200" />
-                            <path class="finger-bone" id="l-index" d="M 160,220 Q 150,130 145,80" />
-                            <path class="finger-bone" id="l-middle" d="M 200,210 Q 200,110 200,60" />
-                            <path class="finger-bone" id="l-ring" d="M 240,220 Q 250,130 255,80" />
-                            <path class="finger-bone" id="l-pinky" d="M 280,240 Q 310,180 320,130" />
-
-                            <rect x="160" y="270" width="80" height="50" rx="10" class="wrist-module" />
-                            <circle cx="200" cy="295" r="8" class="imu-hotspot" />
-
-                            <!-- Hotspots -->
-                            <g class="hotspot" data-sensor="flex" transform="translate(145, 80)">
-                                <circle r="12" class="hotspot-outer" />
-                                <circle r="5" class="hotspot-inner" />
-                            </g>
-                            <g class="hotspot" data-sensor="flex" transform="translate(200, 60)">
-                                <circle r="12" class="hotspot-outer" />
-                                <circle r="5" class="hotspot-inner" />
-                            </g>
-                            <g class="hotspot" data-sensor="pressure" transform="translate(170, 200)">
-                                <circle r="12" class="hotspot-outer flex-cyan" />
-                                <circle r="5" class="hotspot-inner flex-cyan" />
-                            </g>
-                            <g class="hotspot" data-sensor="pressure" transform="translate(230, 210)">
-                                <circle r="12" class="hotspot-outer flex-cyan" />
-                                <circle r="5" class="hotspot-inner flex-cyan" />
-                            </g>
-                            <g class="hotspot" data-sensor="imu" transform="translate(200, 295)">
-                                <circle r="15" class="hotspot-outer flex-violet" />
-                                <circle r="6" class="hotspot-inner flex-violet" />
-                            </g>
-                        </svg>
-
-                        <!-- HUD Display box inside Hero -->
-                        <div class="glove-hud-overlay" id="hud-box">
-                            <h4 id="hud-title">Sensor Calibration HUD</h4>
-                            <div class="hud-status" id="hud-status-text">Hover/Click a sensor point to analyze active telemetry.</div>
-                            <div class="hud-data" id="hud-data-readout">
-                                <span>TYPE: NONE</span>
-                                <span>SIGNAL: N/A</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Features Grid -->
-        <section class="features-section" id="features">
-            <div class="section-container">
-                <div class="section-header">
-                    <h2>Advanced Dual-Device Tracking</h2>
-                    <p>Combining local dexterity analysis with systemic cardiac and biophysical telemetry.</p>
-                </div>
-                <div class="features-grid">
-                    <div class="feature-card">
-                        <div class="feat-icon flex-cyan-icon">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"></path><path d="M12 6v6l4 2"></path></svg>
-                        </div>
-                        <h3>Flex &amp; Bend Sensors</h3>
-                        <p>Embedded micro-thin resistive sensors measure joint extension along each digit down to single-degree precision.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feat-icon flex-pink-icon">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
-                        </div>
-                        <h3>Pressure Tactility</h3>
-                        <p>Sub-millimeter pressure elements monitor dynamic grip strength, load distribution, and micro-tremors.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feat-icon flex-violet-icon">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="9" x2="15" y2="15"></line><line x1="15" y1="9" x2="9" y2="15"></line></svg>
-                        </div>
-                        <h3>Inertial Motion (IMU)</h3>
-                        <p>Integrated 9-axis gyroscope and accelerometer tracking hand position, acceleration, and spatial tilt in real time.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feat-icon flex-green-icon">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                        </div>
-                        <h3>Wellness Telemetry Band</h3>
-                        <p>Synchronized wristband measures heart rate, HRV (heart rate variability), body temperature, and systemic wellness status.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Dynamic spec overview -->
-        <section class="spec-section" id="glove-specs">
-            <div class="section-container spec-grid">
-                <div class="spec-image-container">
-                    <div class="radar-scan"></div>
-                    <div class="spec-infocard">
-                        <div class="spec-item">
-                            <span class="label">FREQUENCY</span>
-                            <span class="val font-mono">2.4 GHz BLE</span>
-                        </div>
-                        <div class="spec-item">
-                            <span class="label">LATENCY</span>
-                            <span class="val font-mono">&lt; 8.5 ms</span>
-                        </div>
-                        <div class="spec-item">
-                            <span class="label">BATTERY LIFE</span>
-                            <span class="val font-mono">14 Hours Active</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="spec-details">
-                    <div class="tagline">Ergonomic Medical Design</div>
-                    <h2>Engineered for Long-Term Safety and Flex</h2>
-                    <p>Designed with clinical specialists, NEUROLINK features high-grade, breathable neoprene and antibacterial fabrics to prevent friction. Our custom sensory ribbon allows natural finger bending without adding weight or structural restriction.</p>
-                    
-                    <ul class="spec-checklist">
-                        <li>
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--emerald)" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                            <span>Ultra-lightweight fabric (~48g) suitable for muscle-fatigued patients.</span>
-                        </li>
-                        <li>
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--emerald)" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                            <span>Sub-dermal sensory routing protecting wires from bending damage.</span>
-                        </li>
-                        <li>
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--emerald)" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                            <span>Reversible design supports both left and right hand therapeutic needs.</span>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <!-- Use Cases Switcher -->
-        <section class="usecase-section" id="usecases">
-            <div class="section-container">
-                <div class="section-header">
-                    <h2>One Glove. Endless Possibilities.</h2>
-                    <p>Explore the therapeutic and interactive landscapes NEUROLINK empowers.</p>
-                </div>
-                <div class="usecase-tabs-nav">
-                    <button class="usecase-nav-btn active" data-tab="rehab">Neurological Recovery</button>
-                    <button class="usecase-nav-btn" data-tab="hmi">Digital Interface &amp; Control</button>
-                    <button class="usecase-nav-btn" data-tab="robot">Robotics &amp; Teleoperation</button>
-                </div>
-                <div class="usecase-tabs-content">
-                    <div class="usecase-tab-pane active" id="usecase-rehab">
-                        <div class="pane-grid">
-                            <div class="pane-text">
-                                <h3>Neurological Pathways Rehabilitation</h3>
-                                <p>Following a stroke or neurological injury, rebuilding cortical connections to the hand is critical. NEUROLINK provides therapeutic games and exercises that track finger flexion down to the millimeter. Healthcare providers monitor patients' progress remotely via clean visual dashboards.</p>
-                                <ul class="usecase-bullets">
-                                    <li>Accurate tracking of spasticity and finger range of motion (ROM).</li>
-                                    <li>Gamified exercises reinforcing thumb-opposition and grip control.</li>
-                                    <li>Data reports exported in seconds directly into EHR clinical portals.</li>
-                                </ul>
-                            </div>
-                            <div class="pane-visual pane-image-rehab">
-                                <div class="pane-card-overlay">
-                                    <span class="label">LIVE RECOVERY SCORE</span>
-                                    <span class="val font-mono">87% Active</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="usecase-tab-pane" id="usecase-hmi">
-                        <div class="pane-grid">
-                            <div class="pane-text">
-                                <h3>Digital Environment Human-Machine Interface</h3>
-                                <p>Control software interfaces, VR simulations, and home automation systems directly using custom finger gestures. Our intelligent Bluetooth software maps specific hand shapes to keyboard clicks, mouse actions, or smart home triggers.</p>
-                                <ul class="usecase-bullets">
-                                    <li>Zero-friction presentation remote and UI navigation.</li>
-                                    <li>Integrates with VR headsets for high-precision controllerless finger physics.</li>
-                                    <li>Custom gesture calibration enables fully personalized setups.</li>
-                                </ul>
-                            </div>
-                            <div class="pane-visual pane-image-hmi">
-                                <div class="pane-card-overlay">
-                                    <span class="label">CLASSIFIER ACCURACY</span>
-                                    <span class="val font-mono text-cyan">98.4%</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="usecase-tab-pane" id="usecase-robot">
-                        <div class="pane-grid">
-                            <div class="pane-text">
-                                <h3>Industrial Teleoperation &amp; Haptics</h3>
-                                <p>Operate mechanical claws, robotic surgery terminals, or sorting arms in hazard zones from a distance. The NEUROLINK glove measures exact finger orientation and grip strength, allowing robotic arms to replicate natural movements perfectly.</p>
-                                <ul class="usecase-bullets">
-                                    <li>Compatible with ROS2 (Robot Operating System) structures.</li>
-                                    <li>Sub-10ms response loops for immediate visual-tactile response.</li>
-                                    <li>Enables remote micro-assembly inside controlled scientific laboratories.</li>
-                                </ul>
-                            </div>
-                            <div class="pane-visual pane-image-robot">
-                                <div class="pane-card-overlay">
-                                    <span class="label">STREAM STATUS</span>
-                                    <span class="val font-mono text-violet">120 Hz Active</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Interactive Demo Call To Action -->
-        <section class="cta-banner">
-            <div class="section-container cta-box">
-                <h2>Ready to Experience Neurolink?</h2>
-                <p>Run the high-fidelity web-based hardware and rehabilitation app simulator directly in your browser. No physical device required.</p>
-                <button class="btn btn-primary btn-large btn-glow" id="cta-launch-btn">Launch Simulator &amp; Client App</button>
-            </div>
-        </section>
-    </main>
-
-    <footer class="main-footer" id="landing-footer">
-        <div class="section-container footer-content">
-            <p>&copy; 2026 NEUROLINK Biosystems Inc. All rights reserved.</p>
-            <div class="footer-links">
-                <a href="#">Privacy Policy</a>
-                <a href="#">Terms of Service</a>
-                <a href="#">Clinical Trials Info</a>
-            </div>
-        </div>
-    </footer>
-
-    <!-- ========================================== -->
-    <!--           SECTION 2: APP PORTAL            -->
-    <!-- ========================================== -->
-    <div id="app-portal" class="app-portal-layout hidden">
-        
-        <!-- Emergency Caregiver Abnormality Alert Banner -->
-        <div class="emergency-alert-banner hidden" id="caregiver-alert-banner">
-            <span class="alert-icon">⚠️</span>
-            <div class="alert-text font-mono">
-                <strong>CRITICAL TELEMETRY SPIKE DETECTED:</strong> <span id="caregiver-alert-msg">Heart Rate anomaly registered (142 BPM). Caregiver notifications dispatched via Bluetooth Sync.</span>
-            </div>
-            <button class="alert-dismiss-btn" id="dismiss-alert-btn">Acknowledge</button>
-        </div>
-
-        <!-- Sidebar Navigation -->
-        <aside class="app-sidebar">
-            <div class="sidebar-logo">
-                <span class="logo-pulse green-pulse"></span>
-                NEURO<span>LINK</span>
-                <span class="badge badge-beta font-mono">SIM v2.0</span>
-            </div>
-            
-            <nav class="sidebar-nav" id="patient-sidebar-nav">
-                <button class="nav-item active" data-target="dash">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
-                    Dashboard
-                </button>
-                <button class="nav-item" data-target="workouts">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
-                    Rehabilitation
-                </button>
-                <button class="nav-item" data-target="gestures">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15h-9a4 4 0 0 0-4 4v2"></path><path d="M14 9h5a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-5"></path><path d="M5 3h10a4 4 0 0 1 4 4v1"></path></svg>
-                    Gestures
-                </button>
-                <button class="nav-item" id="nav-item-devices" data-target="devices">
-                    <div class="nav-btn-content">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 6.5h11V18h-11z"></path><path d="M21 9V6a2 2 0 0 0-2-2h-3"></path><path d="M3 15v3a2 2 0 0 0 2 2h3"></path><path d="M16 20h3a2 2 0 0 0 2-2v-3"></path><path d="M8 4H5a2 2 0 0 0-2 2v3"></path></svg>
-                        Devices
-                    </div>
-                    <span class="dot-indicator green-dot" id="menu-device-dot"></span>
-                </button>
-                <button class="nav-item" data-target="profile">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                    Profile Settings
-                </button>
-            </nav>
-
-            <div class="sidebar-footer">
-                <div class="user-pill">
-                    <div class="user-avatar">TU</div>
-                    <div class="user-meta">
-                        <span class="name">Therapy User</span>
-                        <span class="status">ID: NL-48092</span>
-                    </div>
-                </div>
-                <button class="btn btn-secondary btn-sm w-100" id="exit-portal-btn">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
-                    Exit Portal
-                </button>
-            </div>
-        </aside>
-
-        <!-- Main Workspace Area -->
-        <div class="app-workspace">
-            <header class="workspace-header">
-                <h2 id="workspace-title">Client Dashboard</h2>
-                <div class="workspace-actions">
-                    <!-- Toggle Doctor/Therapist View -->
-                    <button class="btn btn-secondary btn-sm" id="portal-persona-toggle">
-                        <span class="badge badge-violet font-mono" id="persona-badge">PATIENT</span>
-                        Switch to Therapist View
-                    </button>
-                    
-                    <div class="device-status-badge" id="hud-device-badge">
-                        <span class="status-dot blink green-dot"></span>
-                        <span class="label font-mono">GLOVE: CONNECTED</span>
-                    </div>
-                    
-                    <!-- Notification Reminders Bell -->
-                    <div class="dropdown-container">
-                        <button class="btn btn-icon dropdown-trigger" id="reminder-bell-btn" title="Therapy & Medication Reminders">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
-                            <span class="bell-badge font-mono" id="reminder-count">2</span>
-                        </button>
-                        <div class="dropdown-panel glass-panel hidden" id="reminder-dropdown-panel">
-                            <h4>Active Therapy Reminders</h4>
-                            <div class="reminder-list" id="reminder-list-container">
-                                <!-- Reminders render dynamically -->
-                            </div>
-                            <div class="add-reminder-form border-top">
-                                <h5>Add Reminder Alert</h5>
-                                <div class="form-row">
-                                    <input type="text" id="rem-name-input" placeholder="e.g. Flex session, Pill">
-                                    <input type="time" id="rem-time-input" value="14:00">
-                                    <button class="btn btn-primary btn-sm" id="btn-add-reminder">+</button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <button class="btn btn-icon" id="header-sync-btn" title="Sync Bluetooth Data">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path></svg>
-                    </button>
-                </div>
-            </header>
-
-            <main class="workspace-content">
-                
-                <!-- ========================================== -->
-                <!--           TAB: DASHBOARD (HOME)            -->
-                <!-- ========================================== -->
-                <div class="tab-pane active" id="tab-dash">
-                    <!-- Abnormality Test Buttons (For review) -->
-                    <div class="testing-ribbon glass-panel margin-bottom-20">
-                        <span class="lbl font-mono text-muted">SIMULATE TELEMETRY ALERTS:</span>
-                        <button class="btn btn-secondary btn-sm" id="btn-trigger-pulse-alert">Heart Rate Spike (142 BPM)</button>
-                        <button class="btn btn-secondary btn-sm" id="btn-trigger-tremor-alert">Severe Spastic Tremor (8.5 Hz)</button>
-                    </div>
-
-                    <!-- Telemetry Cards -->
-                    <div class="telemetry-grid">
-                        <div class="telemetry-card card-cyan">
-                            <div class="card-head">
-                                <span>HEART RATE</span>
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--emerald)" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                            </div>
-                            <div class="card-body">
-                                <div class="val font-mono"><span id="telemetry-hr">72</span> <span class="unit">BPM</span></div>
-                                <div class="pulse-visualizer-container">
-                                    <canvas id="canvas-hr-pulse" width="200" height="35"></canvas>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="telemetry-card card-violet">
-                            <div class="card-head">
-                                <span>TEMPERATURE</span>
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--violet)" stroke-width="2"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0z"></path></svg>
-                            </div>
-                            <div class="card-body">
-                                <div class="val font-mono"><span id="telemetry-temp">36.5</span> <span class="unit">°C</span></div>
-                                <div class="trend text-emerald">● Stable Telemetry</div>
-                            </div>
-                        </div>
-                        <div class="telemetry-card card-emerald">
-                            <div class="card-head">
-                                <span>DAILY STEPS (BAND)</span>
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--emerald)" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path></svg>
-                            </div>
-                            <div class="card-body">
-                                <div class="val font-mono">8,234 <span class="unit">steps</span></div>
-                                <div class="trend text-emerald font-mono">▲ +12% vs Yesterday</div>
-                            </div>
-                        </div>
-                        <div class="telemetry-card card-pink">
-                            <div class="card-head">
-                                <span>CALORIES BURNED</span>
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--pink)" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
-                            </div>
-                            <div class="card-body">
-                                <div class="val font-mono">342 <span class="unit">kcal</span></div>
-                                <div class="trend text-emerald font-mono">▲ +3% vs Target</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Split Panel: Flex Controls & Real-Time Hand Wireframe Visualizer -->
-                    <div class="portal-split-grid">
-                        
-                        <!-- Left Panel: Interactive Glove Digits Monitor -->
-                        <div class="glass-panel glove-visual-panel">
-                            <div class="panel-header-row">
-                                <h3>Flex Digit Sensors (Real-time Stream)</h3>
-                                <span class="badge badge-cyan font-mono animate-pulse">● LIVE GLOVE FEED</span>
-                            </div>
-                            <p class="subtitle">Drag sliders to adjust glove finger positions and view 3D hand bending response.</p>
-                            
-                            <div class="flex-digit-control-grid">
-                                <div class="flex-digit-row">
-                                    <div class="digit-labels">
-                                        <span class="digit-name">Digit 1: Thumb</span>
-                                        <span class="digit-percentage font-mono" id="val-flex-thumb">20%</span>
-                                    </div>
-                                    <div class="slider-wrapper">
-                                        <input type="range" class="flex-slider" id="slider-flex-thumb" min="0" max="100" value="20">
-                                        <div class="slider-track-fill" id="track-flex-thumb" style="width: 20%;"></div>
-                                    </div>
-                                </div>
-                                <div class="flex-digit-row">
-                                    <div class="digit-labels">
-                                        <span class="digit-name">Digit 2: Index</span>
-                                        <span class="digit-percentage font-mono" id="val-flex-index">45%</span>
-                                    </div>
-                                    <div class="slider-wrapper">
-                                        <input type="range" class="flex-slider" id="slider-flex-index" min="0" max="100" value="45">
-                                        <div class="slider-track-fill" id="track-flex-index" style="width: 45%;"></div>
-                                    </div>
-                                </div>
-                                <div class="flex-digit-row">
-                                    <div class="digit-labels">
-                                        <span class="digit-name">Digit 3: Middle</span>
-                                        <span class="digit-percentage font-mono" id="val-flex-middle">12%</span>
-                                    </div>
-                                    <div class="slider-wrapper">
-                                        <input type="range" class="flex-slider" id="slider-flex-middle" min="0" max="100" value="12">
-                                        <div class="slider-track-fill" id="track-flex-middle" style="width: 12%;"></div>
-                                    </div>
-                                </div>
-                                <div class="flex-digit-row">
-                                    <div class="digit-labels">
-                                        <span class="digit-name">Digit 4: Ring</span>
-                                        <span class="digit-percentage font-mono" id="val-flex-ring">30%</span>
-                                    </div>
-                                    <div class="slider-wrapper">
-                                        <input type="range" class="flex-slider" id="slider-flex-ring" min="0" max="100" value="30">
-                                        <div class="slider-track-fill" id="track-flex-ring" style="width: 30%;"></div>
-                                    </div>
-                                </div>
-                                <div class="flex-digit-row">
-                                    <div class="digit-labels">
-                                        <span class="digit-name">Digit 5: Pinky</span>
-                                        <span class="digit-percentage font-mono" id="val-flex-pinky">18%</span>
-                                    </div>
-                                    <div class="slider-wrapper">
-                                        <input type="range" class="flex-slider" id="slider-flex-pinky" min="0" max="100" value="18">
-                                        <div class="slider-track-fill" id="track-flex-pinky" style="width: 18%;"></div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="grip-section">
-                                <div class="grip-header">
-                                    <span>Grip Tactile Pressure</span>
-                                    <span class="font-mono text-cyan" id="val-grip-strength">24.5 N</span>
-                                </div>
-                                <div class="grip-bar-outer">
-                                    <div class="grip-bar-inner" id="bar-grip-strength" style="width: 48%;"></div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Right Panel: Glove SVG Visualizer & AI Tremor Diagnostic Scanner -->
-                        <div class="glass-panel dynamic-glove-renderer">
-                            <h3>Real-Time Movement Visualizer</h3>
-                            
-                            <div class="hand-renderer-box">
-                                <svg class="hand-svg-render" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
-                                    <!-- Neural paths backdrop -->
-                                    <path class="neural-path" d="M 200,350 L 200,280 L 150,220" />
-                                    <path class="neural-path" d="M 200,280 L 250,220" />
-                                    
-                                    <!-- Digit segments with dynamic rotation anchors -->
-                                    <!-- Thumb -->
-                                    <g id="glove-digit-thumb" class="digit-group" style="transform-origin: 130px 260px;">
-                                        <path class="finger-bone active" d="M 130,260 Q 90,240 70,200" />
-                                    </g>
-                                    <!-- Index -->
-                                    <g id="glove-digit-index" class="digit-group" style="transform-origin: 160px 220px;">
-                                        <path class="finger-bone active" d="M 160,220 Q 150,130 145,80" />
-                                    </g>
-                                    <!-- Middle -->
-                                    <g id="glove-digit-middle" class="digit-group" style="transform-origin: 200px 210px;">
-                                        <path class="finger-bone active" d="M 200,210 Q 200,110 200,60" />
-                                    </g>
-                                    <!-- Ring -->
-                                    <g id="glove-digit-ring" class="digit-group" style="transform-origin: 240px 220px;">
-                                        <path class="finger-bone active" d="M 240,220 Q 250,130 255,80" />
-                                    </g>
-                                    <!-- Pinky -->
-                                    <g id="glove-digit-pinky" class="digit-group" style="transform-origin: 280px 240px;">
-                                        <path class="finger-bone active" d="M 280,240 Q 310,180 320,130" />
-                                    </g>
-
-                                    <rect x="160" y="270" width="80" height="50" rx="10" class="wrist-module" />
-                                    <circle cx="200" cy="295" r="8" class="imu-hotspot" />
-                                </svg>
-                            </div>
-
-                            <!-- 🧠 AI Tremor Detection Diagnostic Panel -->
-                            <div class="tremor-diagnostic-hub border-top margin-top-20">
-                                <div class="tremor-header-row">
-                                    <h4>🧠 AI Tremor Diagnostic Monitor</h4>
-                                    <button class="btn btn-primary btn-sm" id="btn-run-tremor-scan">Run Diagnostics Scan</button>
-                                </div>
-                                <div class="tremor-panel-grid">
-                                    <div class="tremor-graph-box">
-                                        <canvas id="canvas-tremor-graph" width="220" height="85"></canvas>
-                                    </div>
-                                    <div class="tremor-classification font-mono">
-                                        <div class="t-line">STATUS: <span id="tremor-status-text" class="text-emerald">NORMAL</span></div>
-                                        <div class="t-line">FREQUENCY: <span id="tremor-hz-text">0.0 Hz</span></div>
-                                        <div class="t-line">SEVERITY: <span id="tremor-severity-text">None</span></div>
-                                        <div class="t-line">CLASSIFIER: <span id="tremor-type-text">N/A</span></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-
-                <!-- ========================================== -->
-                <!--          TAB: REHABILITATION (WORKOUTS)     -->
-                <!-- ========================================== -->
-                <div class="tab-pane hidden" id="tab-workouts">
-                    
-                    <!-- 🎯 AI Recommendation Plan Card -->
-                    <div class="ai-recommendations-card glass-panel margin-bottom-20">
-                        <div class="ai-title-row">
-                            <span class="ai-chip">🤖 AI CLINICAL RECOMMENDATION</span>
-                            <span class="val font-mono" id="ai-plan-date">UPDATED: TODAY</span>
-                        </div>
-                        <div class="ai-rec-content">
-                            <h4>Personalized Target Plan: Digit Dexterity &amp; Anti-Spasticity</h4>
-                            <p id="ai-plan-recommendation">
-                                Based on your weak grip pressure readings (24.5 N) and elevated digit tension, the AI model has customized your daily goals. Focus on index opposition exercises to re-engage motor cortex neural pathways.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="rehab-banner">
-                        <div class="rehab-banner-content">
-                            <h3>Neurological Hand Rehabilitation</h3>
-                            <p>Select a therapy plan to rebuild neural paths. Connect devices to synchronize session logs.</p>
-                        </div>
-                        <div class="rehab-hero-stats font-mono">
-                            <div class="h-stat">
-                                <span class="lbl">TOTAL WORKOUTS</span>
-                                <span class="val">42</span>
-                            </div>
-                            <div class="h-stat">
-                                <span class="lbl">THERAPY TIME</span>
-                                <span class="val">18h 30m</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Split Panel: Workouts List vs Simulator & Gamified Challenge -->
-                    <div class="workout-workspace-grid">
-                        
-                        <!-- Left: Programs List + Recovery Trend Charts -->
-                        <div class="glass-panel">
-                            <h3>Therapeutic Session Programs</h3>
-                            <div class="programs-list">
-                                <div class="program-card" data-prog="finger-op">
-                                    <div class="prog-meta">
-                                        <span class="badge badge-cyan font-mono">DIGIT COMPLEXITY</span>
-                                        <h4>Finger Opposition Therapy</h4>
-                                        <p class="desc">Sequentially touch the thumb tip to the index, middle, ring, and pinky. Rebuilds fine motor skills.</p>
-                                        <div class="prog-specs font-mono">
-                                            <span>⏱ 5 Min</span>
-                                            <span>🏋 8 repetitions</span>
-                                            <span>🔥 25 kcal</span>
-                                        </div>
-                                    </div>
-                                    <button class="btn btn-primary start-therapy-btn" data-prog-id="finger-op">Start Therapy</button>
-                                </div>
-                                <div class="program-card" data-prog="grip-strength">
-                                    <div class="prog-meta">
-                                        <span class="badge badge-pink font-mono">PRESSURE COMPLEXITY</span>
-                                        <h4>Grip Strength Calibration</h4>
-                                        <p class="desc">Clench hand slowly to target force settings. Hold index flexed while varying ring/pinky pressure.</p>
-                                        <div class="prog-specs font-mono">
-                                            <span>⏱ 8 Min</span>
-                                            <span>🏋 10 compressions</span>
-                                            <span>🔥 35 kcal</span>
-                                        </div>
-                                    </div>
-                                    <button class="btn btn-primary start-therapy-btn" data-prog-id="grip-strength">Start Therapy</button>
-                                </div>
-                                <div class="program-card" data-prog="supination">
-                                    <div class="prog-meta">
-                                        <span class="badge badge-violet font-mono">IMU ROTATION</span>
-                                        <h4>Wrist Supination/Pronation</h4>
-                                        <p class="desc">Rotate wrist outward 90° and hold, then rotate inward. Combines flex alignment with inertial sensor mapping.</p>
-                                        <div class="prog-specs font-mono">
-                                            <span>⏱ 4 Min</span>
-                                            <span>🏋 12 rotations</span>
-                                            <span>🔥 18 kcal</span>
-                                        </div>
-                                    </div>
-                                    <button class="btn btn-primary start-therapy-btn" data-prog-id="supination">Start Therapy</button>
-                                </div>
-                            </div>
-
-                            <!-- 📈 Recovery Progress Dashboard & Analytics Graphs -->
-                            <div class="recovery-charts-panel border-top margin-top-20">
-                                <h3>📈 Recovery Progress Analytics (Last 6 Weeks)</h3>
-                                <div class="analytics-charts-grid">
-                                    <!-- ROM Graph (SVG) -->
-                                    <div class="analytic-chart-box">
-                                        <h5>Flexion ROM Trend (%)</h5>
-                                        <svg viewBox="0 0 200 80" class="mini-chart-svg">
-                                            <path d="M 0,60 L 30,55 L 60,40 L 90,45 L 120,30 L 150,25 L 200,10" fill="none" stroke="var(--cyan)" stroke-width="2" />
-                                            <circle cx="200" cy="10" r="3" fill="var(--cyan)" />
-                                            <text x="5" y="75" fill="var(--text-muted)" class="font-mono font-9">Wk 1</text>
-                                            <text x="175" y="75" fill="var(--text-muted)" class="font-mono font-9">Wk 6</text>
-                                        </svg>
-                                    </div>
-                                    <!-- Grip Strength Graph (SVG) -->
-                                    <div class="analytic-chart-box">
-                                        <h5>Avg Grip Strength (N)</h5>
-                                        <svg viewBox="0 0 200 80" class="mini-chart-svg">
-                                            <rect x="10" y="45" width="20" height="25" fill="var(--border)" rx="2"/>
-                                            <rect x="40" y="38" width="20" height="32" fill="var(--border)" rx="2"/>
-                                            <rect x="70" y="30" width="20" height="40" fill="var(--border)" rx="2"/>
-                                            <rect x="100" y="25" width="20" height="45" fill="var(--border)" rx="2"/>
-                                            <rect x="130" y="15" width="20" height="55" fill="var(--pink)" rx="2"/>
-                                            <rect x="160" y="8" width="20" height="62" fill="var(--pink)" rx="2"/>
-                                            <text x="5" y="75" fill="var(--text-muted)" class="font-mono font-9">Wk 1</text>
-                                            <text x="175" y="75" fill="var(--text-muted)" class="font-mono font-9">Wk 6</text>
-                                        </svg>
-                                    </div>
-                                    <!-- Compliance (SVG) -->
-                                    <div class="analytic-chart-box">
-                                        <h5>Training Compliance (%)</h5>
-                                        <svg viewBox="0 0 200 80" class="mini-chart-svg">
-                                            <path d="M 0,55 L 40,30 L 80,45 L 120,10 L 160,25 L 200,8" fill="none" stroke="var(--emerald)" stroke-width="2" />
-                                            <circle cx="200" cy="8" r="3" fill="var(--emerald)" />
-                                            <text x="5" y="75" fill="var(--text-muted)" class="font-mono font-9">Wk 1</text>
-                                            <text x="175" y="75" fill="var(--text-muted)" class="font-mono font-9">Wk 6</text>
-                                        </svg>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Right: Active Simulator & 🎮 Gamified Therapy Arena (Neural Pong) -->
-                        <div class="active-workout-sidebar">
-                            
-                            <!-- Standard Active Session Simulator -->
-                            <div class="glass-panel active-session-panel" id="active-session-widget">
-                                <div class="widget-empty-state" id="rehab-session-idle">
-                                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--border)" stroke-width="1.5"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                                    <h4>No Therapy Active</h4>
-                                    <p>Select a therapeutic program on the left to begin your interactive sensor training session.</p>
-                                </div>
-                                
-                                <div class="session-active-state hidden" id="rehab-session-active">
-                                    <div class="session-header">
-                                        <h4 id="active-session-title">Finger Opposition Therapy</h4>
-                                        <span class="badge badge-live font-mono animate-pulse">● LIVE STREAM</span>
-                                    </div>
-                                    <div class="session-hud font-mono">
-                                        <div class="hud-timer">TIME LEFT: <span id="session-timer-text">05:00</span></div>
-                                        <div class="hud-target">TARGET: <span id="session-target-text" class="text-cyan">INDEX PINCH (45% FLEX)</span></div>
-                                    </div>
-                                    <div class="sensor-progress-box">
-                                        <div class="progress-labels">
-                                            <span>Current Match Accuracy</span>
-                                            <span id="session-accuracy-val" class="font-mono text-emerald">88%</span>
-                                        </div>
-                                        <div class="accuracy-circle-container">
-                                            <svg width="120" height="120" class="accuracy-svg">
-                                                <circle class="bg" cx="60" cy="60" r="50" />
-                                                <circle class="fg" id="accuracy-circle-progress" cx="60" cy="60" r="50" style="stroke-dashoffset: 62.8;" />
-                                            </svg>
-                                            <div class="circle-center font-mono">
-                                                <span class="pct" id="accuracy-circle-pct">80%</span>
-                                                <span class="lbl">MATCH</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="session-controls">
-                                        <button class="btn btn-secondary w-100" id="cancel-session-btn">Cancel Session</button>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- 🎮 Gamified Therapy Arena (Neural Pong) -->
-                            <div class="glass-panel game-arena-panel margin-top-20">
-                                <div class="panel-header-row">
-                                    <h3>🎮 Neural Pong Arena</h3>
-                                    <span class="badge badge-pink font-mono" id="game-score-badge">SCORE: 0</span>
-                                </div>
-                                <p class="subtitle">Use the **Index Slider** (Digit 2) to move the paddle and keep the neurological pulse ball alive.</p>
-                                
-                                <div class="game-container">
-                                    <canvas id="canvas-neural-pong" width="300" height="150"></canvas>
-                                    <div class="game-overlay-screen" id="game-start-screen">
-                                        <button class="btn btn-primary btn-glow" id="btn-start-game">Start Neural Pong</button>
-                                    </div>
-                                </div>
-
-                                <div class="game-metrics font-mono font-11 margin-top-10">
-                                    <span>LEVEL: <span id="game-level" class="text-pink">1</span></span>
-                                    <span>HIGH SCORE: <span id="game-highscore">0</span></span>
-                                </div>
-                            </div>
-
-                        </div>
-
-                    </div>
-                </div>
-
-                <!-- ========================================== -->
-                <!--            TAB: GESTURES                    -->
-                <!-- ========================================== -->
-                <div class="tab-pane hidden" id="tab-gestures">
-                    <div class="gesture-control-container">
-                        <div class="stats-row">
-                            <div class="stat-box">
-                                <span class="lbl">Active Gestures</span>
-                                <span class="val font-mono">3</span>
-                            </div>
-                            <div class="stat-box">
-                                <span class="lbl">Avg Accuracy</span>
-                                <span class="val font-mono">93%</span>
-                            </div>
-                            <div class="stat-box">
-                                <span class="lbl">Total Uses Today</span>
-                                <span class="val font-mono">805</span>
-                            </div>
-                        </div>
-
-                        <div class="gestures-grid">
-                            <!-- Left: List of current gestures -->
-                            <div class="glass-panel">
-                                <div class="section-title-row">
-                                    <h3>Configured Smart Gestures</h3>
-                                    <button class="btn btn-primary btn-sm" id="btn-open-calibration">Create Custom Gesture</button>
-                                </div>
-                                <div class="gesture-list" id="gestures-list-container">
-                                    <!-- Gestures will be rendered here dynamically -->
-                                </div>
-                            </div>
-
-                            <!-- Right: Calibration Widget -->
-                            <div class="glass-panel" id="calibration-widget">
-                                <div class="widget-empty-state" id="calibration-idle">
-                                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--border)" stroke-width="1.5"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
-                                    <h4>Gesture Calibration Lab</h4>
-                                    <p>Select "Create Custom Gesture" to record a new finger gesture sequence using the glove's real-time flex sensors.</p>
-                                </div>
-
-                                <div class="calibration-active hidden" id="calibration-running">
-                                    <h3>Calibrating New Gesture</h3>
-                                    <div class="calibration-steps font-mono">
-                                        <div class="step-badge" id="cal-step-1">1. Configure</div>
-                                        <div class="step-arrow">→</div>
-                                        <div class="step-badge" id="cal-step-2">2. Hold Pose</div>
-                                        <div class="step-arrow">→</div>
-                                        <div class="step-badge" id="cal-step-3">3. Register</div>
-                                    </div>
-
-                                    <!-- Step 1 Form -->
-                                    <div id="cal-form-section">
-                                        <div class="form-group">
-                                            <label for="new-gesture-name">Gesture Designation</label>
-                                            <input type="text" id="new-gesture-name" placeholder="e.g., Double Pinch, Thumb Up">
-                                        </div>
-                                        <div class="form-group">
-                                            <label for="new-gesture-action">Mapped Control Action</label>
-                                            <select id="new-gesture-action">
-                                                <option value="Pause/Play">Pause/Play Media</option>
-                                                <option value="Next Slide">Next Presentation Slide</option>
-                                                <option value="Trigger Emergency Call">Trigger Emergency Call</option>
-                                                <option value="Scroll Down">Scroll Page Down</option>
-                                            </select>
-                                        </div>
-                                        <button class="btn btn-primary w-100" id="start-recording-btn">Begin Flex Capture</button>
-                                    </div>
-
-                                    <!-- Step 2 Hold -->
-                                    <div id="cal-hold-section" class="hidden text-center">
-                                        <h2 id="cal-countdown" class="font-mono text-cyan">3</h2>
-                                        <p class="hold-instruction">Form the hand posture now and hold it steady.</p>
-                                        <div class="progress-bar-violet w-100">
-                                            <div class="progress-fill-violet" id="cal-progress-fill" style="width: 0%;"></div>
-                                        </div>
-                                        <div class="sensor-capture-flash font-mono">
-                                            FLEX: <span id="cal-flex-summary">T10, I80, M70, R10, P5</span>
-                                        </div>
-                                    </div>
-
-                                    <!-- Step 3 Success -->
-                                    <div id="cal-success-section" class="hidden text-center">
-                                        <div class="success-icon">✓</div>
-                                        <h3>Calibration Registered</h3>
-                                        <p>Neural classifier pattern compiled successfully at 94.6% accuracy matrix mapping.</p>
-                                        <button class="btn btn-primary w-100" id="complete-calibration-btn">Save Gesture</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ========================================== -->
-                <!--            TAB: DEVICES                    -->
-                <!-- ========================================== -->
-                <div class="tab-pane hidden" id="tab-devices">
-                    <div class="devices-tab-container">
-                        
-                        <!-- Connected Devices -->
-                        <div class="glass-panel">
-                            <h3>Currently Synchronized Hardware</h3>
-                            <div class="devices-list" id="paired-devices-container">
-                                <!-- Paired devices dynamically rendered -->
-                            </div>
-                        </div>
-
-                        <!-- BLE Device Scanning -->
-                        <div class="glass-panel">
-                            <div class="section-title-row">
-                                <h3>Bluetooth Scan Console</h3>
-                                <button class="btn btn-primary btn-sm" id="btn-scan-devices">Scan for Devices</button>
-                            </div>
-
-                            <div class="scan-wrapper">
-                                <div class="scan-loader-box hidden" id="scan-loading-indicator">
-                                    <div class="pulse-ring"></div>
-                                    <p class="font-mono">Broadcasting BLE pairing packets...</p>
-                                </div>
-
-                                <div class="scanned-list" id="scanned-devices-list">
-                                    <div class="empty-scan-state" id="scan-empty-state">
-                                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--border)" stroke-width="1.5"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
-                                        <p class="subtitle">Bluetooth transceiver idle. Click "Scan for Devices" to begin discovery.</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-
-                <!-- ========================================== -->
-                <!--            TAB: PROFILE & SETTINGS         -->
-                <!-- ========================================== -->
-                <div class="tab-pane hidden" id="tab-profile">
-                    <div class="profile-tab-grid">
-                        
-                        <!-- Account Details Panel -->
-                        <div class="glass-panel user-info-card">
-                            <div class="user-card-header">
-                                <div class="avatar-large">TU</div>
-                                <div class="meta">
-                                    <h3>Therapy User</h3>
-                                    <p class="subtitle">Member since January 2026</p>
-                                </div>
-                            </div>
-                            <div class="streak-grid">
-                                <div class="streak-box">
-                                    <span class="lbl font-mono">DAY STREAK</span>
-                                    <span class="val text-cyan">24</span>
-                                </div>
-                                <div class="streak-box">
-                                    <span class="lbl font-mono">WORKOUTS</span>
-                                    <span class="val text-violet">42</span>
-                                </div>
-                                <div class="streak-box">
-                                    <span class="lbl font-mono">CLASSIFIED GESTURES</span>
-                                    <span class="val text-green">1,247</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Settings Forms -->
-                        <div class="glass-panel flex-grow-1">
-                            <h3>Application Configurations</h3>
-                            
-                            <div class="settings-form">
-                                <div class="settings-row">
-                                    <div class="settings-meta">
-                                        <span class="setting-title">Haptic Grip Feedback</span>
-                                        <span class="setting-desc">Vibrate glove nodes when target pressure is reached.</span>
-                                    </div>
-                                    <label class="toggle-switch">
-                                        <input type="checkbox" id="setting-haptic" checked>
-                                        <span class="toggle-slider"></span>
-                                    </label>
-                                </div>
-
-                                <div class="settings-row">
-                                    <div class="settings-meta">
-                                        <span class="setting-title">Automatic BLE Synchronization</span>
-                                        <span class="setting-desc">Sync device sensor records to cloud portal every 5 minutes.</span>
-                                    </div>
-                                    <label class="toggle-switch">
-                                        <input type="checkbox" id="setting-autosync" checked>
-                                        <span class="toggle-slider"></span>
-                                    </label>
-                                </div>
-
-                                <div class="settings-row">
-                                    <div class="settings-meta">
-                                        <span class="setting-title">Clinical Telemetry Sharing</span>
-                                        <span class="setting-desc">Allow authorized medical therapist to inspect flex history.</span>
-                                    </div>
-                                    <label class="toggle-switch">
-                                        <input type="checkbox" id="setting-telemetry" checked>
-                                        <span class="toggle-slider"></span>
-                                    </label>
-                                </div>
-
-                                <div class="form-group margin-top-20">
-                                    <label for="therapist-email">Therapist Clinician Email</label>
-                                    <input type="email" id="therapist-email" class="form-control" value="dr.sullivan@rehabcenter.org">
-                                </div>
-
-                                <div class="export-actions flex-btn-row">
-                                    <button class="btn btn-secondary flex-grow-1" id="btn-export-data">
-                                        Export Raw Logs (JSON)
-                                    </button>
-                                    
-                                    <!-- 📋 Automated Health Assessment Reports trigger -->
-                                    <button class="btn btn-primary flex-grow-1" id="btn-generate-report">
-                                        📋 Generate Health Report
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-
-                <!-- ========================================== -->
-                <!--         👨‍⚕️ TAB: CLINICIAN PORTAL (NEW)      -->
-                <!-- ========================================== -->
-                <div class="tab-pane hidden" id="tab-clinician">
-                    <div class="clinician-portal-grid">
-                        
-                        <!-- Left Panel: Patient roster list -->
-                        <div class="glass-panel patient-roster-box">
-                            <h3>Active Patient Directory</h3>
-                            <p class="subtitle">Select patient to view synchronized cloud clinical streams.</p>
-                            
-                            <div class="patient-directory-list" id="patient-directory-container">
-                                <div class="patient-roster-card active" data-patient-id="p1">
-                                    <div class="p-avatar">TU</div>
-                                    <div class="p-meta">
-                                        <h4>Therapy User (You)</h4>
-                                        <span class="badge badge-cyan font-mono">Active Monitoring</span>
-                                        <p class="font-mono text-muted subtitle font-10">Last Sync: 1 min ago</p>
-                                    </div>
-                                </div>
-                                <div class="patient-roster-card" data-patient-id="p2">
-                                    <div class="p-avatar font-red">SC</div>
-                                    <div class="p-meta">
-                                        <h4>Sarah Connor</h4>
-                                        <span class="badge badge-beta font-mono">Offline</span>
-                                        <p class="font-mono text-muted subtitle font-10">Last Sync: 2 hrs ago</p>
-                                    </div>
-                                </div>
-                                <div class="patient-roster-card warning-card" data-patient-id="p3">
-                                    <div class="p-avatar font-pink">JD</div>
-                                    <div class="p-meta">
-                                        <h4>John Doe</h4>
-                                        <span class="badge badge-pink font-mono">Spastic Tremor Alert</span>
-                                        <p class="font-mono text-muted subtitle font-10">Last Sync: 5 mins ago</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Right Panel: Remote monitoring dashboard -->
-                        <div class="glass-panel patient-clinical-view">
-                            <div class="clinical-header-row">
-                                <h3>Remote Patient Telemetry: <span id="clinical-patient-name" class="text-cyan">Therapy User</span></h3>
-                                <span class="badge badge-green font-mono" id="clinical-patient-status">SECURE PORTAL DATA</span>
-                            </div>
-                            
-                            <div class="clinical-telemetry-panel margin-top-20">
-                                <h4>Medical Parameters Monitor</h4>
-                                <div class="telemetry-grid margin-top-10">
-                                    <div class="telemetry-card">
-                                        <div class="card-head">AVG RANGE OF MOTION (ROM)</div>
-                                        <div class="card-body">
-                                            <div class="val font-mono"><span id="clinical-rom-val">87%</span></div>
-                                            <div class="trend text-emerald font-mono">Stable over 7 days</div>
-                                        </div>
-                                    </div>
-                                    <div class="telemetry-card">
-                                        <div class="card-head">GRIP PRESSURE LIMIT</div>
-                                        <div class="card-body">
-                                            <div class="val font-mono"><span id="clinical-grip-val">24.5 N</span></div>
-                                            <div class="trend text-pink font-mono">Low Range (Rebuilding)</div>
-                                        </div>
-                                    </div>
-                                    <div class="telemetry-card">
-                                        <div class="card-head">TREMOR ASSESSMENT</div>
-                                        <div class="card-body">
-                                            <div class="val font-mono"><span id="clinical-tremor-val">Normal</span></div>
-                                            <div class="trend text-emerald font-mono">0.0 Hz active frequency</div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Clinician Prescription panel -->
-                            <div class="clinician-prescription-hub border-top margin-top-20">
-                                <h4>Therapist Prescription Controls</h4>
-                                <p class="subtitle">Modify targets remotely to adjust the user's local dashboard recommendation engine.</p>
-                                
-                                <div class="prescription-form margin-top-15">
-                                    <div class="form-group">
-                                        <label for="prescribe-workout-select">Select Prescribed Workout Routine</label>
-                                        <select id="prescribe-workout-select">
-                                            <option value="finger-op">Finger Opposition Therapy (Focus on Index/Thumb)</option>
-                                            <option value="grip-strength">Grip Strength Calibration (Focus on flex compression)</option>
-                                            <option value="supination">Wrist Supination/Pronation (Focus on IMU rotation)</option>
-                                        </select>
-                                    </div>
-                                    <div class="form-group">
-                                        <label for="prescribe-doctor-message">Remedial Clinician Instructions</label>
-                                        <input type="text" id="prescribe-doctor-message" class="form-control" value="Based on clinical telemetry, prioritize Thumb/Index opposition reps. Keep forearm steady.">
-                                    </div>
-                                    <button class="btn btn-primary" id="btn-save-prescription">Update Patient Plan</button>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-
-            </main>
-        </div>
-    </div>
-
-    <!-- ========================================== -->
-    <!--     🤖 FLOATING AI VIRTUAL ASSISTANT       -->
-    <!-- ========================================== -->
-    <div class="neurobot-wrapper" id="neurobot-wrapper">
-        <!-- Floating neural ball icon -->
-        <button class="neurobot-fab" id="neurobot-toggle-btn" title="Ask NeuroBot Assistant">
-            <span class="neuro-fab-ring"></span>
-            🤖
+        <button
+          type="button"
+          class="btn btn-ghost btn-icon site-menu-btn"
+          data-site-menu
+          aria-label="Toggle navigation menu"
+          aria-controls="site-nav"
+          aria-expanded="false"
+        >
+          <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" x2="20" y1="12" y2="12" />
+            <line x1="4" x2="20" y1="6" y2="6" />
+            <line x1="4" x2="20" y1="18" y2="18" />
+          </svg>
         </button>
 
-        <!-- NeuroBot Chat Drawer -->
-        <div class="neurobot-drawer glass-panel hidden" id="neurobot-chat-drawer">
-            <div class="chat-header">
-                <div class="chat-title">
-                    <span class="dot-indicator green-dot blink"></span>
-                    <strong>NeuroBot</strong> AI
-                </div>
-                <span class="badge badge-cyan font-mono">RECOVERY PILOT</span>
+        <nav class="site-nav" id="site-nav" aria-label="Primary navigation" data-open="false">
+          <a href="#how-it-works">How it works</a>
+          <a href="#technology">Technology</a>
+          <a href="#features">Features</a>
+          <a href="#about">About</a>
+          <a href="app.html#overview" class="btn btn-primary btn-sm site-nav-cta">Open dashboard</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <div class="hero-tag">Smart Rehabilitation Glove · Research Prototype</div>
+            <h1 class="hero-title">Better hand rehabilitation, wherever you are.</h1>
+            <p class="hero-copy">
+              NEUROLINK connects smart wearable sensors with guided rehabilitation and movement tracking, helping patients and physiotherapists monitor recovery beyond the clinic.
+            </p>
+            <div class="hero-actions">
+              <a href="app.html#overview" class="btn btn-primary btn-lg">Get started</a>
+              <a href="#how-it-works" class="btn btn-secondary btn-lg">See how it works</a>
             </div>
-            
-            <div class="chat-body" id="neurobot-chat-messages">
-                <div class="msg bot-msg">
-                    Hello! I am NeuroBot, your recovery companion. I track your flex sensors and bio-telemetry. How can I help you analyze your progress today?
-                </div>
+            <p class="hero-note">
+              Supports live ESP32 Bluetooth hardware as well as an explicit browser demo mode for testing without a glove.
+            </p>
+          </div>
+
+          <div class="hero-diagram">
+            <div class="hero-diagram-head">
+              <strong>Hardware sensor placement</strong>
+              <span>ESP32 · BLE</span>
             </div>
 
-            <!-- Quick Action Prompts -->
-            <div class="chat-quick-actions" id="chat-suggested-prompts">
-                <button class="btn btn-secondary btn-sm chat-prompt-btn" data-q="tremor">What does a 5Hz tremor mean?</button>
-                <button class="btn btn-secondary btn-sm chat-prompt-btn" data-q="recovery">Are my recovery trends on track?</button>
-                <button class="btn btn-secondary btn-sm chat-prompt-btn" data-q="spasticity">How do I reduce finger spasticity?</button>
-            </div>
+            <svg
+              class="hardware-svg"
+              viewBox="0 0 420 290"
+              role="img"
+              aria-label="Technical diagram of the NEUROLINK glove showing five finger flex sensors, a palm grip pressure sensor, and an ESP32 module with MPU6050 IMU at the wrist"
+            >
+              <!-- Glove silhouette -->
+              <g transform="translate(20, 10)">
+                <!-- Wrist cuff -->
+                <rect x="122" y="206" width="84" height="54" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+                <!-- Palm -->
+                <path
+                  d="M 106 122 Q 106 106 122 106 L 206 106 Q 222 106 222 126 L 218 184 Q 216 208 190 208 L 136 208 Q 108 208 106 178 Z"
+                  fill="#FFFFFF"
+                  stroke="#CBD5E1"
+                  stroke-width="1.5"
+                />
+                <!-- Thumb -->
+                <g transform="rotate(-34 111 182)">
+                  <rect x="100" y="116" width="22" height="68" rx="11" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+                  <rect x="108" y="126" width="6" height="46" rx="3" fill="#147D78" />
+                </g>
+                <!-- Index -->
+                <g transform="rotate(-4 122 120)">
+                  <rect x="111" y="34" width="22" height="86" rx="11" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+                  <rect x="119" y="44" width="6" height="64" rx="3" fill="#147D78" />
+                </g>
+                <!-- Middle -->
+                <g>
+                  <rect x="142" y="20" width="22" height="96" rx="11" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+                  <rect x="150" y="30" width="6" height="74" rx="3" fill="#147D78" />
+                </g>
+                <!-- Ring -->
+                <g transform="rotate(4 184 118)">
+                  <rect x="173" y="32" width="22" height="86" rx="11" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+                  <rect x="181" y="42" width="6" height="64" rx="3" fill="#147D78" />
+                </g>
+                <!-- Little -->
+                <g transform="rotate(9 211 124)">
+                  <rect x="201" y="56" width="20" height="68" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+                  <rect x="208" y="66" width="6" height="48" rx="3" fill="#147D78" />
+                </g>
 
-            <div class="chat-footer border-top">
-                <input type="text" id="chat-input" placeholder="Type a therapy question...">
-                <button class="btn btn-primary btn-sm" id="chat-send-btn">Send</button>
+                <!-- Palm grip pressure sensor -->
+                <circle cx="164" cy="158" r="21" fill="#E8F3F2" stroke="#147D78" stroke-width="1.5" stroke-dasharray="4 3" />
+                <circle cx="164" cy="158" r="6" fill="#2563EB" />
+
+                <!-- ESP32 + MPU6050 enclosure on wrist -->
+                <rect x="134" y="216" width="60" height="34" rx="6" fill="#172C39" />
+                <text x="164" y="232" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="600" font-family="Inter, sans-serif">ESP32</text>
+                <text x="164" y="243" text-anchor="middle" fill="#CBD5E1" font-size="7.5" font-family="Inter, sans-serif">MPU6050 · BLE</text>
+
+                <!-- Callout leader lines -->
+                <line x1="215" y1="68" x2="262" y2="68" stroke="#94A3B8" stroke-width="1" />
+                <text x="268" y="65" fill="#172C39" font-size="11" font-weight="600" font-family="Inter, sans-serif">Flex sensors (×5)</text>
+                <text x="268" y="79" fill="#64748B" font-size="10" font-family="Inter, sans-serif">Finger flexion tracking</text>
+
+                <line x1="185" y1="158" x2="262" y2="158" stroke="#94A3B8" stroke-width="1" />
+                <text x="268" y="155" fill="#172C39" font-size="11" font-weight="600" font-family="Inter, sans-serif">Grip pressure sensor</text>
+                <text x="268" y="169" fill="#64748B" font-size="10" font-family="Inter, sans-serif">Palm squeeze measurement</text>
+
+                <line x1="194" y1="233" x2="262" y2="233" stroke="#94A3B8" stroke-width="1" />
+                <text x="268" y="230" fill="#172C39" font-size="11" font-weight="600" font-family="Inter, sans-serif">ESP32 + MPU6050 IMU</text>
+                <text x="268" y="244" fill="#64748B" font-size="10" font-family="Inter, sans-serif">Wrist angle &amp; BLE stream</text>
+              </g>
+            </svg>
+
+            <div class="hero-legend">
+              <div><span class="legend-dot" style="background: #147D78"></span> Five-digit resistive flex sensors</div>
+              <div><span class="legend-dot" style="background: #2563EB"></span> Force-sensitive grip pad</div>
+              <div><span class="legend-dot" style="background: #172C39"></span> ESP32 microcontroller &amp; IMU</div>
+              <div><span class="legend-dot" style="background: #94A3B8"></span> Planned companion wristband</div>
             </div>
+          </div>
         </div>
-    </div>
+      </section>
 
+      <!-- Problem & Solution -->
+      <section class="section">
+        <div class="container">
+          <div class="section-eyebrow">Why NEUROLINK</div>
+          <h2 class="section-heading">Making home hand rehabilitation measurable and accessible</h2>
+          <p class="section-lead">
+            Most consumer wearables focus on step counts and heart rate, leaving fine hand and finger movement unmeasured between clinic visits.
+          </p>
 
-    <!-- ========================================== -->
-    <!--      📋 AUTOMATED PRINTABLE HEALTH REPORT   -->
-    <!-- ========================================== -->
-    <div class="global-modal hidden" id="report-modal">
-        <div class="modal-content glass-panel report-sheet-container">
-            <div class="print-header">
-                <h2>NEUROLINK HEALTH ASSESSMENT SUMMARY</h2>
-                <p class="font-mono text-muted">Document ID: CLIN-REP-48092-2026</p>
+          <div class="split-2">
+            <div class="editorial-block">
+              <h3>The challenge at home</h3>
+              <p>
+                Stroke and neurological rehabilitation relies on consistent hand practice outside the hospital, yet patients and physiotherapists often lack objective feedback at home.
+              </p>
+              <ul class="editorial-list">
+                <li>Patients may be unsure whether they are reaching their intended range of motion or grip level.</li>
+                <li>Physiotherapists rarely have session-by-session finger and wrist movement logs between appointments.</li>
+                <li>Clinical rehabilitation hardware is often expensive or confined to therapy departments.</li>
+              </ul>
             </div>
 
-            <div class="report-meta-grid border-top">
-                <div class="meta-col">
-                    <strong>PATIENT:</strong> Therapy User<br>
-                    <strong>ID:</strong> NL-48092<br>
-                    <strong>AGE:</strong> 47
-                </div>
-                <div class="meta-col">
-                    <strong>CLINICIAN:</strong> Dr. Sullivan<br>
-                    <strong>CENTER:</strong> NeuroRehab Center<br>
-                    <strong>DATE:</strong> June 9, 2026
-                </div>
+            <div class="editorial-block">
+              <h3>The NEUROLINK approach</h3>
+              <p>
+                NEUROLINK pairs an affordable, ESP32-based sensor glove with a clear browser application designed for motor accessibility.
+              </p>
+              <ul class="editorial-list">
+                <li>Captures finger flexion, grip pressure and wrist orientation in real time over Bluetooth.</li>
+                <li>Guides structured exercise repetitions with readable visual feedback and session recording.</li>
+                <li>Gives physiotherapists a dedicated review dashboard to inspect trends and adjust exercise plans.</li>
+              </ul>
             </div>
-
-            <div class="report-section border-top">
-                <h3>1. Diagnostic Summary &amp; Analytics</h3>
-                <table class="report-table">
-                    <thead>
-                        <tr>
-                            <th>Parameter</th>
-                            <th>Status/Reading</th>
-                            <th>Clinical Rating</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Finger Flexion Range (ROM)</td>
-                            <td class="font-mono">87% Peak Ext</td>
-                            <td class="text-emerald">Optimal Recovery</td>
-                        </tr>
-                        <tr>
-                            <td>Average Grip Strength</td>
-                            <td class="font-mono">24.5 Newtons</td>
-                            <td class="text-pink">Sub-optimal Range</td>
-                        </tr>
-                        <tr>
-                            <td>Resting/Action Tremors</td>
-                            <td class="font-mono" id="rep-tremor-val">0.0 Hz (Normal)</td>
-                            <td class="text-emerald">Stable</td>
-                        </tr>
-                        <tr>
-                            <td>Cardiac Compliance (Sync)</td>
-                            <td class="font-mono">72 BPM (Avg)</td>
-                            <td class="text-emerald">Optimal</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <div class="report-section border-top">
-                <h3>2. Prescribed Therapeutic Regimen</h3>
-                <p><strong>Current Prescription:</strong> <span id="rep-prescription-name">Finger Opposition Therapy</span></p>
-                <p><strong>Therapist Notes:</strong> <span id="rep-prescription-notes">Based on clinical telemetry, prioritize Thumb/Index opposition reps. Keep forearm steady.</span></p>
-            </div>
-
-            <div class="report-section border-top print-signature-area">
-                <div class="signature-line">
-                    <span class="lbl">Therapist Signature:</span>
-                    <span class="val font-mono">Dr. Sullivan, DPT</span>
-                </div>
-                <div class="signature-line">
-                    <span class="lbl">Date of Assessment:</span>
-                    <span class="val font-mono">06/09/2026</span>
-                </div>
-            </div>
-
-            <div class="modal-footer no-print">
-                <button class="btn btn-secondary" id="report-close-btn">Close</button>
-                <button class="btn btn-primary" id="report-print-btn">
-                    🖨 Print / Save PDF
-                </button>
-            </div>
+          </div>
         </div>
-    </div>
+      </section>
 
+      <!-- How it works (Hardware pipeline) -->
+      <section class="section section-alt" id="how-it-works">
+        <div class="container">
+          <div class="section-eyebrow">System architecture</div>
+          <h2 class="section-heading">How NEUROLINK works</h2>
+          <p class="section-lead">
+            Movement data travels cleanly from the wearable glove to the web application so every session can be monitored and reviewed.
+          </p>
 
-    <!-- ========================================== -->
-    <!--     🎬 INTERACTIVE 20s DEMO VIDEO PLAYER    -->
-    <!-- ========================================== -->
-    <div class="global-modal hidden" id="video-demo-modal">
-        <div class="modal-content glass-panel video-player-container">
-            <div class="video-player-header">
-                <h4>🎬 NEUROLINK Cinematic Product Tour</h4>
-                <span class="badge badge-cyan font-mono" id="video-timer">0:00 / 0:20</span>
-            </div>
-            
-            <div class="video-screen" id="video-screen">
-                <div class="mock-dash-view" id="mock-dash-view">
-                    <div class="mock-header">
-                        <span class="mock-title">NEUROLINK Dashboard</span>
-                        <span class="mock-badge font-mono" id="mock-device-badge">GLOVE: CONNECTED</span>
-                    </div>
-                    <div class="mock-grid">
-                        <div class="mock-card">
-                            <span class="lbl font-mono">HEART RATE</span>
-                            <span class="val font-mono" id="mock-hr">72 BPM</span>
-                        </div>
-                        <div class="mock-card">
-                            <span class="lbl font-mono">TREMOR ASSESSMENT</span>
-                            <span class="val text-emerald font-mono" id="mock-tremor">NORMAL</span>
-                        </div>
-                    </div>
-                    
-                    <!-- SVG Visualizer frame -->
-                    <div class="mock-render-box">
-                        <svg class="hand-svg-render" viewBox="0 0 400 400" id="mock-hand-svg" style="max-width: 130px; margin: 0 auto; display: block;">
-                            <path class="neural-path" d="M 200,350 L 200,280 L 150,220" />
-                            <g id="m-digit-thumb" style="transform-origin: 130px 260px;">
-                                <path class="finger-bone active" d="M 130,260 Q 90,240 70,200" />
-                            </g>
-                            <g id="m-digit-index" style="transform-origin: 160px 220px;">
-                                <path class="finger-bone active" d="M 160,220 Q 150,130 145,80" />
-                            </g>
-                            <g id="m-digit-middle" style="transform-origin: 200px 210px;">
-                                <path class="finger-bone active" d="M 200,210 Q 200,110 200,60" />
-                            </g>
-                            <g id="m-digit-ring" style="transform-origin: 240px 220px;">
-                                <path class="finger-bone active" d="M 240,220 Q 250,130 255,80" />
-                            </g>
-                            <g id="m-digit-pinky" style="transform-origin: 280px 240px;">
-                                <path class="finger-bone active" d="M 280,240 Q 310,180 320,130" />
-                            </g>
-                            <rect x="160" y="270" width="80" height="50" rx="10" class="wrist-module" />
-                        </svg>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Cinematic Captions overlay -->
-            <div class="video-caption-bar" id="video-caption-text">
-                Initializing NEUROLINK Biosensor Telemetry...
-            </div>
-
-            <!-- Progress & Control sliders -->
-            <div class="video-controls-bar no-print">
-                <button class="btn btn-primary btn-sm" id="btn-video-play-pause">Pause</button>
-                <div class="video-progress-track">
-                    <div class="video-progress-fill" id="video-progress-fill" style="width: 0%;"></div>
-                </div>
-                <button class="btn btn-secondary btn-sm" id="btn-close-video">Exit Player</button>
-            </div>
+          <ol class="pipeline" aria-label="Hardware and data workflow">
+            <li class="pipeline-step">
+              <span class="pipeline-num">01</span>
+              <div class="pipeline-icon" aria-hidden="true">
+                <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
+              </div>
+              <h3>Hand movement</h3>
+              <p>Patient performs guided finger bending, gripping or wrist rotation exercises.</p>
+            </li>
+            <li class="pipeline-step">
+              <span class="pipeline-num">02</span>
+              <div class="pipeline-icon" aria-hidden="true">
+                <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+              </div>
+              <h3>Sensors</h3>
+              <p>Five flex sensors, a palm pressure pad and an MPU6050 IMU measure motion.</p>
+            </li>
+            <li class="pipeline-step">
+              <span class="pipeline-num">03</span>
+              <div class="pipeline-icon" aria-hidden="true">
+                <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg>
+              </div>
+              <h3>ESP32</h3>
+              <p>Microcontroller samples sensor channels and formats structured packets.</p>
+            </li>
+            <li class="pipeline-step">
+              <span class="pipeline-num">04</span>
+              <div class="pipeline-icon" aria-hidden="true">
+                <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 7 10 10-5 5V2l5 5L7 17"/></svg>
+              </div>
+              <h3>Bluetooth</h3>
+              <p>BLE notifications stream data wirelessly to the user’s browser.</p>
+            </li>
+            <li class="pipeline-step">
+              <span class="pipeline-num">05</span>
+              <div class="pipeline-icon" aria-hidden="true">
+                <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+              </div>
+              <h3>Application</h3>
+              <p>Displays live hand movement, counts repetitions and records sessions.</p>
+            </li>
+            <li class="pipeline-step">
+              <span class="pipeline-num">06</span>
+              <div class="pipeline-icon" aria-hidden="true">
+                <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+              </div>
+              <h3>Progress monitoring</h3>
+              <p>Charts and exportable summaries help patients and therapists review trends.</p>
+            </li>
+          </ol>
         </div>
-    </div>
+      </section>
 
+      <!-- Sensor Technology -->
+      <section class="section" id="technology">
+        <div class="container">
+          <div class="section-eyebrow">Sensor technology</div>
+          <h2 class="section-heading">Built on accessible, standard embedded components</h2>
+          <p class="section-lead">
+            Every sensing component is selected for affordability, straightforward calibration and maintainability in an engineering prototype.
+          </p>
 
-    <!-- Alert Modal / Popup for Global Actions -->
-    <div class="global-modal hidden" id="global-modal">
-        <div class="modal-content glass-panel">
-            <h4 id="modal-title">Notification</h4>
-            <p id="modal-body">Message body text.</p>
-            <div class="modal-footer">
-                <button class="btn btn-primary" id="modal-close-btn">Close</button>
+          <div class="spec-table-wrap">
+            <div class="table-wrap">
+              <table class="table table-responsive">
+                <thead>
+                  <tr>
+                    <th>Component</th>
+                    <th>Measurement</th>
+                    <th>Role in NEUROLINK</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="td-primary"><div class="cell-title">Flex sensors (×5)</div></td>
+                    <td data-label="Measurement">Finger bend (% calibrated range)</td>
+                    <td data-label="Role">Tracks thumb, index, middle, ring and little finger flexion during exercises and gestures.</td>
+                    <td data-label="Status"><span class="badge badge-info">Prototype hardware</span></td>
+                  </tr>
+                  <tr>
+                    <td class="td-primary"><div class="cell-title">Force-sensitive pressure sensor</div></td>
+                    <td data-label="Measurement">Grip pressure (Newtons)</td>
+                    <td data-label="Role">Measures palm squeeze intensity during grip strength calibration sessions.</td>
+                    <td data-label="Status"><span class="badge badge-info">Prototype hardware</span></td>
+                  </tr>
+                  <tr>
+                    <td class="td-primary"><div class="cell-title">MPU6050 6-axis IMU</div></td>
+                    <td data-label="Measurement">Wrist pitch, roll, yaw (°) &amp; gyro (°/s)</td>
+                    <td data-label="Role">Monitors forearm supination/pronation and feeds experimental frequency analysis.</td>
+                    <td data-label="Status"><span class="badge badge-info">Prototype hardware</span></td>
+                  </tr>
+                  <tr>
+                    <td class="td-primary"><div class="cell-title">ESP32 microcontroller</div></td>
+                    <td data-label="Measurement">BLE GATT sensor notifications</td>
+                    <td data-label="Role">Reads analog/I2C sensors and streams telemetry wirelessly to Web Bluetooth.</td>
+                    <td data-label="Status"><span class="badge badge-info">Prototype hardware</span></td>
+                  </tr>
+                  <tr>
+                    <td class="td-primary"><div class="cell-title">Companion wellness wristband</div></td>
+                    <td data-label="Measurement">Heart rate, skin temperature, steps</td>
+                    <td data-label="Role">Optional general wellness context alongside hand rehabilitation data.</td>
+                    <td data-label="Status"><span class="badge">Planned</span></td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
+          </div>
         </div>
-    </div>
+      </section>
 
-    <!-- App Engine script -->
-    <script src="app.js"></script>
-</body>
+      <!-- Patient and Physiotherapist Use Cases -->
+      <section class="section section-alt">
+        <div class="container">
+          <div class="section-eyebrow">Built for two perspectives</div>
+          <h2 class="section-heading">Designed for patients at home and physiotherapists reviewing recovery</h2>
+
+          <div class="usecase-grid">
+            <div class="usecase-card">
+              <div class="usecase-head">
+                <div class="usecase-icon" aria-hidden="true">
+                  <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </div>
+                <h3>For patients</h3>
+              </div>
+              <p>A calm, readable interface with large controls and clear instructions tailored for people recovering hand mobility.</p>
+              <ul class="usecase-points">
+                <li>
+                  <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                  <span>Follow today’s assigned exercises with real-time repetition and flexion feedback.</span>
+                </li>
+                <li>
+                  <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                  <span>Adjust text size, motion and contrast theme for comfortable everyday use.</span>
+                </li>
+                <li>
+                  <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                  <span>Calibrate hand gestures to trigger simple everyday digital actions.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="usecase-card">
+              <div class="usecase-head">
+                <div class="usecase-icon" aria-hidden="true">
+                  <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <h3>For physiotherapists</h3>
+              </div>
+              <p>A structured review workflow for checking home session records, tracking movement ranges and updating targets.</p>
+              <ul class="usecase-points">
+                <li>
+                  <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                  <span>Review finger flexion, grip pressure and wrist rotation trends across sessions.</span>
+                </li>
+                <li>
+                  <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                  <span>Assign exercise repetition counts, flexion targets and written guidance notes.</span>
+                </li>
+                <li>
+                  <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                  <span>Export CSV/JSON logs or print clean session summaries for clinical review.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section class="section" id="features">
+        <div class="container">
+          <div class="section-eyebrow">Key capabilities</div>
+          <h2 class="section-heading">Practical tools focused on rehabilitation</h2>
+
+          <div class="feature-columns">
+            <div class="feature-item">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              <div>
+                <h3>Live sensor monitoring</h3>
+                <p>Displays all five fingers, grip pressure in Newtons and 3-axis wrist orientation alongside an anatomical hand view.</p>
+              </div>
+            </div>
+
+            <div class="feature-item">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+              <div>
+                <h3>Guided rehabilitation sessions</h3>
+                <p>Focused exercise screen with step-by-step instructions, timer, automatic repetition detection and pause/resume controls.</p>
+              </div>
+            </div>
+
+            <div class="feature-item">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+              <div>
+                <h3>Progress charts and reports</h3>
+                <p>Charts constructed directly from recorded sessions with date filters, accessible data tables, CSV/JSON export and print layout.</p>
+              </div>
+            </div>
+
+            <div class="feature-item">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
+              <div>
+                <h3>Gesture mapping &amp; calibration</h3>
+                <p>Configure and calibrate custom hand postures with a live verification step for simple gesture-driven control.</p>
+              </div>
+            </div>
+
+            <div class="feature-item">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m7 7 10 10-5 5V2l5 5L7 17"/></svg>
+              <div>
+                <h3>Honest Bluetooth &amp; demo separation</h3>
+                <p>Connects to real ESP32 hardware over Web Bluetooth with clear status states, and keeps simulated demo mode strictly separate.</p>
+              </div>
+            </div>
+
+            <div class="feature-item">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>
+              <div>
+                <h3>Experimental tremor observation</h3>
+                <p>Computes 2–12 Hz frequency analysis from the IMU gyroscope stream for research observation without making diagnostic claims.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Rehabilitation Workflow -->
+      <section class="section section-alt">
+        <div class="container">
+          <div class="section-eyebrow">Daily routine</div>
+          <h2 class="section-heading">Simple four-step rehabilitation workflow</h2>
+
+          <ol class="workflow-steps">
+            <li class="workflow-step">
+              <span class="workflow-step-n">1</span>
+              <h3>Connect &amp; calibrate</h3>
+              <p>Put on the glove, connect via Bluetooth on My Devices and set your comfortable open and closed finger range.</p>
+            </li>
+            <li class="workflow-step">
+              <span class="workflow-step-n">2</span>
+              <h3>Choose an exercise</h3>
+              <p>Pick an exercise from Today’s plan such as finger opposition, grip calibration or wrist rotation.</p>
+            </li>
+            <li class="workflow-step">
+              <span class="workflow-step-n">3</span>
+              <h3>Practice with feedback</h3>
+              <p>Follow clear on-screen cues while the application counts repetitions and records movement values.</p>
+            </li>
+            <li class="workflow-step">
+              <span class="workflow-step-n">4</span>
+              <h3>Review &amp; share</h3>
+              <p>Inspect session trends in Progress &amp; Reports and share printed or exported summaries with your physiotherapist.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- About Project -->
+      <section class="section" id="about">
+        <div class="container">
+          <div class="about-box">
+            <div>
+              <div class="section-eyebrow">About the project</div>
+              <h2 class="section-heading" style="font-size: var(--text-2xl);">Engineering &amp; healthcare innovation project</h2>
+              <p>
+                NEUROLINK was developed as a college engineering project exploring how low-cost embedded sensors and thoughtful web software can support home hand rehabilitation for stroke and neurological patients.
+              </p>
+              <p>
+                You can open the dashboard right away in your browser to pair an ESP32 glove or explore the full patient and physiotherapist workflows using the built-in demonstration mode.
+              </p>
+              <div class="hero-actions" style="margin-top: var(--sp-2-5);">
+                <a href="app.html#overview" class="btn btn-primary">Open dashboard</a>
+                <a href="app.html#therapist/patients" class="btn btn-secondary">Explore therapist view</a>
+              </div>
+            </div>
+
+            <div class="about-meta">
+              <dl class="plain">
+                <div class="kv"><dt>Platform</dt><dd>Web + ESP32 BLE</dd></div>
+                <div class="kv"><dt>Sensors</dt><dd>5× Flex, Pressure, MPU6050</dd></div>
+                <div class="kv"><dt>Wristband</dt><dd>Planned integration</dd></div>
+                <div class="kv"><dt>Project stage</dt><dd>Research prototype</dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="site-footer-inner">
+          <div>
+            <strong>NEUROLINK</strong>
+            <p class="hint" style="margin-top: 4px;">Smart Rehabilitation Glove — Engineering Research Prototype</p>
+          </div>
+          <nav class="site-footer-links" aria-label="Footer links">
+            <a href="#how-it-works">How it works</a>
+            <a href="#technology">Technology</a>
+            <a href="#features">Features</a>
+            <a href="#about">About</a>
+            <a href="app.html#overview">Open dashboard</a>
+          </nav>
+        </div>
+        <p class="site-disclaimer">
+          NEUROLINK is a rehabilitation research prototype. It is not a clinically validated diagnostic device or a substitute for professional medical advice.
+        </p>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/landing/main.js"></script>
+  </body>
 </html>

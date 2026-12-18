@@ -1,0 +1,92 @@
+// Rehabilitation exercise definitions.
+// Neutral, clear language without unsupported clinical claims.
+
+export const EXERCISES = [
+  {
+    id: 'finger-opposition',
+    name: 'Finger opposition therapy',
+    difficulty: 'Moderate',
+    durationSec: 300,
+    defaultReps: 8,
+    summary: 'Touch the tip of the thumb to the index finger in a slow, controlled motion, then open the hand.',
+    instructions: [
+      'Rest your forearm comfortably on a flat surface with your palm facing upward or inward.',
+      'Slowly bring your thumb and index finger together until you reach the flexion target.',
+      'Hold the pinch briefly for one to two seconds, then gently extend both fingers back to rest.',
+      'Repeat at a steady pace and pause if you notice fatigue or discomfort.',
+    ],
+    metricLabel: 'Index finger flexion',
+    metricUnit: '%',
+    metricType: 'finger',
+    metricKey: 'index',
+    defaultTarget: 70,
+    restThreshold: 25,
+    maxScale: 100,
+  },
+  {
+    id: 'grip-strength',
+    name: 'Grip strength calibration',
+    difficulty: 'Moderate',
+    durationSec: 480,
+    defaultReps: 10,
+    summary: 'Close your fingers smoothly to apply steady grip pressure, hold briefly, then relax your hand completely.',
+    instructions: [
+      'Hold a soft rehabilitation ball or keep the glove in a comfortable resting fist position.',
+      'Squeeze gradually until your grip pressure reaches the target level shown on screen.',
+      'Maintain even pressure for two seconds without straining your wrist or shoulder.',
+      'Release fully back to rest before starting the next repetition.',
+    ],
+    metricLabel: 'Grip pressure',
+    metricUnit: 'N',
+    metricType: 'grip',
+    metricKey: 'grip',
+    defaultTarget: 28,
+    restThreshold: 8,
+    maxScale: 50,
+  },
+  {
+    id: 'wrist-supination',
+    name: 'Wrist supination and pronation',
+    difficulty: 'Light',
+    durationSec: 240,
+    defaultReps: 12,
+    summary: 'Rotate your forearm smoothly from palm-down to palm-up while keeping your elbow still.',
+    instructions: [
+      'Keep your elbow bent at roughly 90 degrees and resting near your side or on a table.',
+      'Rotate your forearm so your palm turns upward toward the target roll angle.',
+      'Pause briefly at the top of the rotation, then turn your palm slowly back toward neutral.',
+      'Focus on smooth wrist movement rather than speed.',
+    ],
+    metricLabel: 'Wrist roll angle',
+    metricUnit: '°',
+    metricType: 'wrist',
+    metricKey: 'roll',
+    defaultTarget: 55,
+    restThreshold: 15,
+    maxScale: 90,
+  },
+  {
+    id: 'finger-extension',
+    name: 'Full-hand open and close',
+    difficulty: 'Light',
+    durationSec: 240,
+    defaultReps: 10,
+    summary: 'Practice closing all four fingers evenly into a gentle fist and opening them back into a relaxed spread.',
+    instructions: [
+      'Start with your hand relaxed and fingers extended as comfortably as possible.',
+      'Curl all four fingers smoothly toward your palm until average flexion reaches the target.',
+      'Hold for two seconds, then open your fingers steadily back to the starting position.',
+    ],
+    metricLabel: 'Average finger flexion',
+    metricUnit: '%',
+    metricType: 'avgFinger',
+    metricKey: 'avg',
+    defaultTarget: 65,
+    restThreshold: 20,
+    maxScale: 100,
+  },
+];
+
+export function getExerciseById(id) {
+  return EXERCISES.find((e) => e.id === id) || EXERCISES[0];
+}
